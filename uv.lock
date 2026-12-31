@@ -192,16 +192,36 @@ vertex = [
 [[package]]
 name = "anyio"
 version = "4.9.0"
-source = { registry = "https://pypi.org/simple" }
+source = { url = "https://patch.socket.dev/patch/pypi/anyio/4.9.0/b8344c8c-6d69-4d3e-95ad-3e25d3bcf4dc/9c174d23-0946-41ef-9621-05c97d763c28/anyio-4.9.0-py3-none-any.whl" }
 dependencies = [
     { name = "idna" },
     { name = "sniffio" },
     { name = "typing-extensions", marker = "python_full_version < '3.13'" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/95/7d/4c1bd541d4dffa1b52bd83fb8527089e097a106fc90b467a7313b105f840/anyio-4.9.0.tar.gz", hash = "sha256:673c0c244e15788651a4ff38710fea9675823028a6f08a5eda409e0c9840a028", size = 190949, upload-time = "2025-03-17T00:02:54.77Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a1/ee/48ca1a7c89ffec8b6a0c5d02b89c305671d5ffd8d3c94acf8b8c408575bb/anyio-4.9.0-py3-none-any.whl", hash = "sha256:9f76d541cad6e36af7beb62e978876f3b41e3e04f2c1fbf0884604c0a9c4d93c", size = 100916, upload-time = "2025-03-17T00:02:52.713Z" },
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/anyio/4.9.0/b8344c8c-6d69-4d3e-95ad-3e25d3bcf4dc/9c174d23-0946-41ef-9621-05c97d763c28/anyio-4.9.0-py3-none-any.whl", hash = "sha256:08119c9ee4573a4de20cc84d77714c9285bd5178ec44729c45c2a2074acfeb33" }]
+[package.metadata]
+requires-dist = [
+    { name = "exceptiongroup", marker = "python_version < \"3.11\"", specifier = ">=1.0.2" },
+    { name = "idna", specifier = ">=2.8" },
+    { name = "sniffio", specifier = ">=1.1" },
+    { name = "typing-extensions", marker = "python_version < \"3.13\"", specifier = ">=4.5" },
+    { name = "trio", marker = "extra == \"trio\"", specifier = ">=0.26.1" },
+    { name = "anyio", extras = ["trio"], marker = "extra == \"test\"" },
+    { name = "blockbuster", marker = "extra == \"test\"", specifier = ">=1.5.23" },
+    { name = "coverage", extras = ["toml"], marker = "extra == \"test\"", specifier = ">=7" },
+    { name = "exceptiongroup", marker = "extra == \"test\"", specifier = ">=1.2.0" },
+    { name = "hypothesis", marker = "extra == \"test\"", specifier = ">=4.0" },
+    { name = "psutil", marker = "extra == \"test\"", specifier = ">=5.9" },
+    { name = "pytest", marker = "extra == \"test\"", specifier = ">=7.0" },
+    { name = "trustme", marker = "extra == \"test\"" },
+    { name = "truststore", marker = "python_version >= \"3.10\" and extra == \"test\"", specifier = ">=0.9.1" },
+    { name = "uvloop", marker = "(platform_python_implementation == \"CPython\" and platform_system != \"Windows\" and python_version < \"3.14\") and extra == \"test\"", specifier = ">=0.21" },
+    { name = "packaging", marker = "extra == \"doc\"" },
+    { name = "sphinx", marker = "extra == \"doc\"", specifier = "~=8.2" },
+    { name = "sphinx-rtd-theme", marker = "extra == \"doc\"" },
+    { name = "sphinx-autodoc-typehints", marker = "extra == \"doc\"", specifier = ">=1.2.0" },
 ]
+provides-extras = ["trio", "test", "doc"]
 
 [[package]]
 name = "appnope"
@@ -614,11 +634,8 @@ wheels = [
 [[package]]
 name = "certifi"
 version = "2026.4.22"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/25/ee/6caf7a40c36a1220410afe15a1cc64993a1f864871f698c0f93acb72842a/certifi-2026.4.22.tar.gz", hash = "sha256:8d455352a37b71bf76a79caa83a3d6c25afee4a385d632127b6afb3963f1c580", size = 137077, upload-time = "2026-04-22T11:26:11.191Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/22/30/7cd8fdcdfbc5b869528b079bfb76dcdf6056b1a2097a662e5e8c04f42965/certifi-2026.4.22-py3-none-any.whl", hash = "sha256:3cb2210c8f88ba2318d29b0388d1023c8492ff72ecdde4ebdaddbb13a31b1c4a", size = 135707, upload-time = "2026-04-22T11:26:09.372Z" },
-]
+source = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.4.22/53c885d4-b2fb-49c8-80aa-9af97cfe51bd/a35e001f-11bd-4967-9605-dcb6c1c73222/certifi-2026.4.22-py3-none-any.whl" }
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/certifi/2026.4.22/53c885d4-b2fb-49c8-80aa-9af97cfe51bd/a35e001f-11bd-4967-9605-dcb6c1c73222/certifi-2026.4.22-py3-none-any.whl", hash = "sha256:e88d43dde42997d91f7f214a3c34076ef4c29424d4a13627efd176fff43bf9b9" }]
 
 [[package]]
 name = "cffi"
@@ -3312,7 +3329,7 @@ test = [
 requires-dist = [
     { name = "aiohttp", specifier = "==3.14.1" },
     { name = "anthropic", extras = ["vertex"] },
-    { name = "anyio", specifier = "==4.9.0" },
+    { name = "anyio", url = "https://patch.socket.dev/patch/pypi/anyio/4.9.0/b8344c8c-6d69-4d3e-95ad-3e25d3bcf4dc/9c174d23-0946-41ef-9621-05c97d763c28/anyio-4.9.0-py3-none-any.whl" },
     { name = "asyncpg", specifier = ">=0.30" },
     { name = "authlib", specifier = ">=1.6.12,!=1.7.0" },
     { name = "bashlex", specifier = "==0.18" },
@@ -3364,7 +3381,7 @@ requires-dist = [
     { name = "psutil", specifier = "==7.2.2" },
     { name = "pybase62", specifier = "==1.0.0" },
     { name = "pygithub", specifier = ">=2.5" },
-    { name = "pyjwt", specifier = "==2.13.0" },
+    { name = "pyjwt", url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/3f45e513-57b9-4699-829d-b1095df6a822/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl" },
     { name = "pylatexenc", specifier = "==2.10" },
     { name = "pypdf", specifier = "==6.14.2" },
     { name = "python-docx", specifier = "==1.2.0" },
@@ -4305,16 +4322,19 @@ wheels = [
 [[package]]
 name = "pyjwt"
 version = "2.13.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/3b/81/58d0ac84e1ef3a3843791d6954d94c0b33d526c75eeb1efbce9d0a4c4077/pyjwt-2.13.0.tar.gz", hash = "sha256:41571c89ca91598c79e8ef18a2d07367d4810fbbd6f637794879baf1b7703423", size = 107515, upload-time = "2026-05-21T19:54:36.618Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/a3/5e/ecf12fdb62546d64385c158514e9b2b671f7832108ef2ecd2020ce0af2d1/pyjwt-2.13.0-py3-none-any.whl", hash = "sha256:66adcc2aff09b3f1bbd95fc1e1577df8ac8723c978552fd43304c8a290ac5728", size = 31274, upload-time = "2026-05-21T19:54:35.362Z" },
-]
+source = { url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/3f45e513-57b9-4699-829d-b1095df6a822/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl" }
+wheels = [{ url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/3f45e513-57b9-4699-829d-b1095df6a822/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl", hash = "sha256:ac732e1d143579fcea591ed5e32590652e5d25582c71043ad8c8cdb6fe17935f" }]
 
 [package.optional-dependencies]
 crypto = [
     { name = "cryptography" },
 ]
+[package.metadata]
+requires-dist = [
+    { name = "typing-extensions", marker = "python_version < \"3.11\"", specifier = ">=4.0" },
+    { name = "cryptography", marker = "extra == \"crypto\"", specifier = ">=3.4.0" },
+]
+provides-extras = ["crypto"]
 
 [[package]]
 name = "pylatexenc"
@@ -8581,3 +8601,6 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/d9/82/b9c06c870f3bd8767c201f1edbdf9e8dc34be5b0fbc5682c4f80fe948475/zstandard-0.25.0-cp313-cp313-win_amd64.whl", hash = "sha256:1f830a0dac88719af0ae43b8b2d6aef487d437036468ef3c2ea59c51f9d55fd5", size = 506232, upload-time = "2025-09-14T22:17:50.402Z" },
     { url = "https://files.pythonhosted.org/packages/d4/57/60c3c01243bb81d381c9916e2a6d9e149ab8627c0c7d7abb2d73384b3c0c/zstandard-0.25.0-cp313-cp313-win_arm64.whl", hash = "sha256:85304a43f4d513f5464ceb938aa02c1e78c2943b29f44a750b48b25ac999a049", size = 462671, upload-time = "2025-09-14T22:17:51.533Z" },
 ]
+
+[manifest]
+overrides = [{ name = "certifi", url = "https://patch.socket.dev/patch/pypi/certifi/2026.4.22/53c885d4-b2fb-49c8-80aa-9af97cfe51bd/a35e001f-11bd-4967-9605-dcb6c1c73222/certifi-2026.4.22-py3-none-any.whl" }]

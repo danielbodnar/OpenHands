@@ -351,3 +351,12 @@ omit = [ "enterprise/tests/*", "**/test_*" ]
 [tool.uv]
 exclude-newer = "7 days"
 exclude-newer-package = { openhands-agent-server = false, openhands-sdk = false, openhands-tools = false }
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2026.4.22",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.9.0/b8344c8c-6d69-4d3e-95ad-3e25d3bcf4dc/9c174d23-0946-41ef-9621-05c97d763c28/anyio-4.9.0-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2026.4.22/53c885d4-b2fb-49c8-80aa-9af97cfe51bd/a35e001f-11bd-4967-9605-dcb6c1c73222/certifi-2026.4.22-py3-none-any.whl" }
+pyjwt = { url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/3f45e513-57b9-4699-829d-b1095df6a822/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl" }
